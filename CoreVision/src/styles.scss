@@ -1,1 +1,134 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  /* Vertex-inspired Palette */
+  --ink: #1E0B09;
+  /* Deep Espresso Ink */
+  --oxblood: #5B160C;
+  /* Dark Burgundy */
+  --iris: #B02310;
+  /* Crimson Terracotta Accent */
+  --lens: #396A94;
+  /* Cerulean Slate Blue */
+  --steel: #354B62;
+  /* Steel Slate */
+  --sky: #6399BE;
+  /* Sky Accent */
+  --mist: #93BEDB;
+  /* Soft Mist Blue */
+
+  --paper: #F4F7FA;
+  /* Subtle cool tint for alternating sections */
+  --chalk: #FEFEFE;
+  /* Pure crisp white canvas */
+  --text: #1E0B09;
+  --muted: #354B62;
+  --line: #E1E8F0;
+  --line-strong: #C5D3E2;
+
+  /* Typography */
+  --font-display: 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
+  --font-body: 'DM Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  /* Vertex Motion Tokens */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 0.22s;
+  --dur-med: 0.45s;
+  --dur-slow: 0.75s;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--text);
+  background: var(--chalk);
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+main section[id] {
+  scroll-margin-top: 76px;
+}
+
+.wrap {
+  width: min(1160px, 100% - 3rem);
+  margin-inline: auto;
+}
+
+:focus-visible {
+  outline: 3px solid var(--lens);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+html.dialog-open {
+  overflow: hidden;
+}
+
+/* Architectural Entrance & Ambient Motion */
+@keyframes vertexRise {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes vertexScaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes vertexFloat {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}

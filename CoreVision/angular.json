@@ -1,54 +1,36 @@
 {
   "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
   "version": 1,
+  "cli": { "analytics": false },
   "newProjectRoot": "projects",
   "projects": {
-    "CoreVision": {
+    "core-vision": {
       "projectType": "application",
-      "schematics": {
-        "@schematics/angular:component": {
-          "style": "scss"
-        }
-      },
       "root": "",
       "sourceRoot": "src",
-      "prefix": "app",
+      "prefix": "cv",
       "architect": {
         "build": {
-          "builder": "@angular-devkit/build-angular:application",
+          "builder": "@angular/build:application",
           "options": {
-            "outputPath": "dist",
-            "index": "src/index.html",
             "browser": "src/main.ts",
-            "polyfills": ["zone.js"],
+            "server": "src/main.server.ts",
+            "outputMode": "static",
+            "outputPath": { "base": "dist/static-sites", "browser": "" },
+            "index": "src/index.html",
             "tsConfig": "tsconfig.app.json",
             "inlineStyleLanguage": "scss",
-            "assets": [
-              "src/favicon.ico",
-              "src/assets",
-              "src/_redirects"
-            ],
-            "styles": ["src/styles.scss"],
-            "scripts": [],
-            "server": "src/main.server.ts",
-            "outputMode": "server",
-            "ssr": {
-              "entry": "src/server.ts"
-            }
+            "assets": [{ "glob": "**/*", "input": "src/assets", "output": "/assets" }],
+            "styles": ["src/styles.scss"]
           },
           "configurations": {
             "production": {
+              "assets": [
+                { "glob": "**/*", "input": "src/assets", "ignore": ["pages/**"], "output": "/assets" }
+              ],
               "budgets": [
-                {
-                  "type": "initial",
-                  "maximumWarning": "500kB",
-                  "maximumError": "1MB"
-                },
-                {
-                  "type": "anyComponentStyle",
-                  "maximumWarning": "4kB",
-                  "maximumError": "8kB"
-                }
+                { "type": "initial", "maximumWarning": "400kB", "maximumError": "700kB" },
+                { "type": "anyComponentStyle", "maximumWarning": "24kB", "maximumError": "40kB" }
               ],
               "outputHashing": "all"
             },
@@ -61,39 +43,14 @@
           "defaultConfiguration": "production"
         },
         "serve": {
-          "builder": "@angular-devkit/build-angular:dev-server",
+          "builder": "@angular/build:dev-server",
           "configurations": {
-            "production": {
-              "buildTarget": "CoreVision:build:production"
-            },
-            "development": {
-              "buildTarget": "CoreVision:build:development"
-            }
+            "production": { "buildTarget": "core-vision:build:production" },
+            "development": { "buildTarget": "core-vision:build:development" }
           },
           "defaultConfiguration": "development"
-        },
-        "extract-i18n": {
-          "builder": "@angular-devkit/build-angular:extract-i18n"
-        },
-        "test": {
-          "builder": "@angular-devkit/build-angular:karma",
-          "options": {
-            "polyfills": ["zone.js", "zone.js/testing"],
-            "tsConfig": "tsconfig.spec.json",
-            "inlineStyleLanguage": "scss",
-            "assets": [
-              "src/favicon.ico",
-              "src/assets",
-              "src/_redirects"
-            ],
-            "styles": ["src/styles.scss"],
-            "scripts": []
-          }
         }
       }
     }
-  },
-  "cli": {
-    "analytics": "d6b3693c-93ba-49f2-b668-871ffbdd3301"
   }
 }

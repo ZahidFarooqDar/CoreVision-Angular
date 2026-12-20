@@ -1,0 +1,334 @@
+<cv-header />
+
+<main id="top">
+  <!-- Hero -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="where">Software studio in Srinagar, Kashmir</p>
+        <h1>Websites and software for businesses in Kashmir</h1>
+        <p class="lede">
+          Core Vision designs and builds business websites, web apps and the back-end systems behind them.
+          Clinics, restaurants, a study library and a kids' wear shop already run on our work.
+        </p>
+        <div class="actions">
+          <a class="btn primary" routerLink="/" fragment="work">See our work</a>
+          <a class="btn ghost" routerLink="/" fragment="contact">Start a project</a>
+        </div>
+        <p class="proof">
+          {{ clients.length }} client websites are live today, across {{ kinds }} kinds of business.
+        </p>
+      </div>
+      <div class="hero-eye"><cv-eye /></div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services" class="sec">
+    <div class="wrap split">
+      <div class="sec-head">
+        <h2>What we build</h2>
+        <p>From a single-page site for a shop to the back end behind an app. One team handles it from start to finish.
+        </p>
+      </div>
+      <ul class="rows">
+        @for (s of services; track s.name) {
+        <li>
+          <h3>{{ s.name }}</h3>
+          <p>{{ s.text }}</p>
+          <p class="covers">{{ s.covers }}</p>
+        </li>
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- Work (3-card animated showcase) -->
+  <section id="work" class="sec tint">
+    <div class="wrap">
+      <div class="work-head">
+        <div class="sec-head">
+          <h2>Our work</h2>
+          <p>Real businesses, live now. Scroll through the cards or open the preview on desktop or phone size.</p>
+        </div>
+        <div class="chips" role="group" aria-label="Filter by type of business">
+          @for (c of categories; track c) {
+          <button type="button" [attr.aria-pressed]="filter() === c" (click)="setFilter(c)">{{ c }}</button>
+          }
+        </div>
+      </div>
+
+      @if (visible().length) {
+      <div class="deck-shell" aria-roledescription="carousel" aria-label="Client websites">
+        <button type="button" class="deck-nav prev" aria-label="Previous project" [disabled]="visible().length < 2"
+          (click)="prevWork()">
+          &#8592;
+        </button>
+
+        <div class="deck-stage">
+          @for (slot of deckSlots(); track slot.page.slug) {
+          <article class="deck-card" [class.is-center]="slot.pos === 0" [class.is-left]="slot.pos === -1"
+            [class.is-right]="slot.pos === 1" [style.--accent]="slot.page.accent"
+            (click)="slot.pos !== 0 ? goToWork(slot.index) : null">
+
+            <div class="deck-visual" [style.background]="slot.page.accent" [style.color]="textOn(slot.page.accent)">
+              @if (imageSrc(slot.page); as src) {
+              <img [src]="src" [alt]="slot.page.name + ' logo'" loading="lazy" decoding="async"
+                (error)="onImageError(slot.page)" />
+              } @else {
+              <span class="deck-init" aria-hidden="true">{{ initials(slot.page.name) }}</span>
+              }
+              <span class="deck-cat">{{ slot.page.category }}</span>
+            </div>
+
+            <div class="deck-body">
+              <div class="deck-title-row">
+                <h3>{{ slot.page.name }}</h3>
+                @if (slot.page.location) {
+                <span class="deck-loc">{{ slot.page.location }}</span>
+                }
+              </div>
+              <p>{{ slot.page.description }}</p>
+
+              @if (slot.pos === 0) {
+              <div class="work-actions">
+                <button type="button" class="btn small primary" (click)="openPreview(slot.page)"
+                  [attr.aria-label]="'Preview ' + slot.page.name">Preview</button>
+                <a class="btn small line" [href]="slot.page.liveUrl || slot.page.url" target="_blank"
+                  rel="noopener noreferrer">Open site</a>
+              </div>
+              } @else {
+              <span class="deck-hint">Click to view</span>
+              }
+            </div>
+          </article>
+          }
+        </div>
+
+        <button type="button" class="deck-nav next" aria-label="Next project" [disabled]="visible().length < 2"
+          (click)="nextWork()">
+          &#8594;
+        </button>
+      </div>
+
+      @if (visible().length > 1) {
+      <div class="deck-dots" role="tablist" aria-label="Choose a project">
+        @for (p of visible(); track p.slug; let i = $index) {
+        <button type="button" role="tab" [attr.aria-selected]="activeWork() === i" [attr.aria-label]="p.name"
+          (click)="goToWork(i)">
+        </button>
+        }
+      </div>
+      }
+      }
+    </div>
+  </section>
+
+  <!-- Featured Live Products (NearDrop + Valley Care Centre) -->
+  <section id="products" class="sec">
+    <div class="wrap">
+      <div class="sec-head wide">
+        <h2>Featured live products</h2>
+        <p>Our flagship web app and live client platforms, running in production right now.</p>
+      </div>
+
+      <div class="featured-grid">
+        @for (item of featuredLive; track item.slug) {
+        <article class="feat-card" [style.--accent]="item.accent">
+          <div class="feat-visual" [style.background]="item.accent" [style.color]="textOn(item.accent)">
+            @if (imageSrc(item); as src) {
+            <img [src]="src" [alt]="item.name + ' logo'" loading="lazy" decoding="async" (error)="onImageError(item)" />
+            } @else {
+            <span class="feat-init" aria-hidden="true">{{ initials(item.name) }}</span>
+            }
+            <span class="feat-badge">
+              <span class="feat-dot" aria-hidden="true"></span>
+              {{ item.category }}
+            </span>
+          </div>
+
+          <div class="feat-body">
+            <div class="feat-head">
+              <h3>{{ item.name }}</h3>
+              @if (item.location) {
+              <span class="feat-loc">{{ item.location }}</span>
+              }
+            </div>
+
+            <p class="feat-desc">{{ item.description }}</p>
+
+            @if (item.slug === 'neardrop') {
+            <dl class="feat-facts">
+              <div>
+                <dt>File size</dt>
+                <dd>Up to 100 MB</dd>
+              </div>
+              <div>
+                <dt>Pairing</dt>
+                <dd>Same Wi-Fi or room code</dd>
+              </div>
+              <div>
+                <dt>Account</dt>
+                <dd>None needed</dd>
+              </div>
+            </dl>
+            } @else {
+            <dl class="feat-facts">
+              <div>
+                <dt>Domain</dt>
+                <dd>valleycarecentre.com</dd>
+              </div>
+              <div>
+                <dt>Booking</dt>
+                <dd>Instagram DM deep-link</dd>
+              </div>
+              <div>
+                <dt>Focus</dt>
+                <dd>Chiropractic &amp; Hijama</dd>
+              </div>
+            </dl>
+            }
+
+            <div class="work-actions feat-actions">
+              <button type="button" class="btn small primary" (click)="openPreview(item)"
+                [attr.aria-label]="'Preview ' + item.name">
+                Preview
+              </button>
+              <a class="btn small line" [href]="item.liveUrl || item.url" target="_blank" rel="noopener noreferrer">
+                Open live site &#8599;
+              </a>
+            </div>
+          </div>
+        </article>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section id="process" class="sec tint">
+    <div class="wrap">
+      <div class="sec-head wide">
+        <h2>How we work</h2>
+        <p>Four steps, and you see progress before anything goes live.</p>
+      </div>
+      <ol class="steps">
+        @for (s of steps; track s.title; let i = $index) {
+        <li>
+          <span class="n" aria-hidden="true">{{ i + 1 }}</span>
+          <h3>{{ s.title }}</h3>
+          <p>{{ s.text }}</p>
+        </li>
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- About + stack -->
+  <section id="about" class="sec">
+    <div class="wrap split">
+      <div class="sec-head">
+        <h2>Who builds your site</h2>
+      </div>
+      <div class="about">
+        <p>
+          Core Vision is led by Zahid Farooq Dar, a backend developer with more than three years of professional
+          experience
+          in C# and ASP.NET Core. He builds each project from the first draft to the live site, and stays on hand
+          afterwards.
+        </p>
+        <p>Based in {{ site.location }}, working with clients across Kashmir.</p>
+        <p class="links">
+          <a [href]="site.url + '/developer'" target="_blank" rel="noopener noreferrer">Developer profile</a>
+          <a [href]="site.social.portfolio" target="_blank" rel="noopener noreferrer">Portfolio</a>
+          <a [href]="site.social.linkedin" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a [href]="site.social.github" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </p>
+        <h3 class="stack-title">What we work with</h3>
+        <dl class="stack">
+          @for (g of stack; track g.group) {
+          <div>
+            <dt>{{ g.group }}</dt>
+            <dd>{{ g.items }}</dd>
+          </div>
+          }
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="sec tint">
+    <div class="wrap split">
+      <div class="sec-head">
+        <h2>Questions we hear often</h2>
+      </div>
+      <div class="faq">
+        @for (f of faqs; track f.q) {
+        <details>
+          <summary>{{ f.q }}</summary>
+          <p>{{ f.a }}</p>
+        </details>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="sec dark">
+    <div class="wrap contact">
+      <div class="contact-copy">
+        <h2>Tell us about your business</h2>
+        <p>Say what you do and what you would like online. We will reply with what we can build and what we need from
+          you.</p>
+        <ul class="contact-list">
+          @if (site.contact.phone) { <li><a [href]="'tel:' + site.contact.phone">{{ site.contact.phone }}</a></li> }
+          @if (site.contact.email) { <li><a [href]="'mailto:' + site.contact.email">{{ site.contact.email }}</a></li> }
+          <li>{{ site.location }}</li>
+        </ul>
+      </div>
+
+      @if (hasForm) {
+      <div class="form">
+        <label for="f-name">Your name</label>
+        <input id="f-name" type="text" autocomplete="name" [value]="name()" (input)="onName($event)" />
+
+        <label for="f-msg">What do you need?</label>
+        <textarea id="f-msg" rows="5" [value]="message()" (input)="onMessage($event)"
+          placeholder="For example: a website for my clinic with online booking."></textarea>
+
+        @if (touched() && !valid()) {
+        <p class="err" role="alert">Add your name and a short message first.</p>
+        }
+
+        <div class="form-actions">
+          @if (hasWhatsApp) {
+          <a class="btn primary" [href]="waLink()" target="_blank" rel="noopener noreferrer"
+            [attr.aria-disabled]="!valid()" (click)="guard($event)">Send on WhatsApp</a>
+          }
+          @if (hasEmail) {
+          <a class="btn light" [href]="mailLink()" [attr.aria-disabled]="!valid()" (click)="guard($event)">Send by
+            email</a>
+          }
+        </div>
+      </div>
+      } @else {
+      <div class="form">
+        <p class="reach">Reach us through the links below.</p>
+        <div class="form-actions">
+          <a class="btn primary" [href]="site.social.portfolio" target="_blank" rel="noopener noreferrer">Contact form
+            on the portfolio</a>
+          <a class="btn light" [href]="site.social.linkedin" target="_blank" rel="noopener noreferrer">Message on
+            LinkedIn</a>
+        </div>
+      </div>
+      }
+    </div>
+  </section>
+</main>
+
+<cv-footer />
+
+@if (preview(); as p) {
+<cv-preview [page]="p" (closed)="closePreview()" />
+}

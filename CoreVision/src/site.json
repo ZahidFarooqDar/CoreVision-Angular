@@ -1,0 +1,22 @@
+{
+  "name": "Core Vision Software Development",
+  "shortName": "Core Vision",
+  "url": "https://static-sites-4zj2.onrender.com",
+  "tagline": "Websites and software for businesses in Kashmir",
+  "location": "Srinagar, Jammu & Kashmir, India",
+  "contact": {
+    "email": "",
+    "phone": "",
+    "whatsapp": ""
+  },
+  "social": {
+    "linkedin": "https://www.linkedin.com/in/zahid-farooq-dar",
+    "github": "https://github.com/ZahidFarooqDar",
+    "portfolio": "https://zahidfarooq.netlify.app/"
+  },
+  "nearDrop": "https://neardropservice.onrender.com/",
+  "liveProjects": {
+    "nearDrop": "https://neardropservice.onrender.com/",
+    "valleyCare": "https://www.valleycarecentre.com/"
+  }
+}
