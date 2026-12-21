@@ -15,7 +15,7 @@ interface LiveSite {
     <header class="bar">
       <div class="wrap row">
         <a class="brand" routerLink="/" aria-label="Core Vision Software Development, home" (click)="closeAll()">
-          <img src="assets/logo-icon.png" width="38" height="38" alt="" />
+          <img class="brand-logo" src="assets/logo-icon.png" width="40" height="40" alt="Core Vision logo" />
           <span class="brand-text"><b>Core Vision</b><span>Software Development</span></span>
         </a>
 
@@ -74,8 +74,17 @@ interface LiveSite {
       border-bottom: 1px solid rgba(147, 190, 219, .14);
     }
     .row { display: flex; align-items: center; justify-content: space-between; min-height: 68px; gap: 1rem; }
-    .brand { display: flex; align-items: center; gap: .7rem; color: #FEFEFE; text-decoration: none; }
-    .brand img { border-radius: 9px; }
+    .brand { display: flex; align-items: center; gap: .75rem; color: #FEFEFE; text-decoration: none; }
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: #FFFFFF;
+      padding: 2px;
+      object-fit: contain;
+      display: block;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, .25);
+    }
     .brand-text { display: flex; flex-direction: column; line-height: 1.1; }
     .brand-text b { font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; letter-spacing: -.01em; }
     .brand-text span { font-size: .75rem; color: #93BEDB; }
